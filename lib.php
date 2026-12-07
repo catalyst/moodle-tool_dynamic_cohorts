@@ -34,6 +34,8 @@ use tool_dynamic_cohorts\reportbuilder\local\systemreports\matching_users;
  * @return string
  */
 function tool_dynamic_cohorts_output_fragment_condition_form(array $args): string {
+    require_capability('tool/dynamic_cohorts:manage', context_system::instance());
+
     $args = (object) $args;
 
     $classname = clean_param($args->classname, PARAM_RAW);
@@ -71,6 +73,8 @@ function tool_dynamic_cohorts_output_fragment_condition_form(array $args): strin
  * @return string
  */
 function tool_dynamic_cohorts_output_fragment_matching_users(array $args): string {
+    require_capability('tool/dynamic_cohorts:manage', context_system::instance());
+
     $args = (object) $args;
     $ruleid = clean_param($args->ruleid, PARAM_INT);
 

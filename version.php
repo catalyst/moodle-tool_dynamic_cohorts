@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'tool_dynamic_cohorts';
-$plugin->release = 2026112600;
-$plugin->version = 2026112600;
-$plugin->requires = 2022112800;
+$plugin->release = 2026112601;
+$plugin->version = 2026112601;
+$plugin->requires = 2024042200;
 $plugin->supported = [404, 503];
 $plugin->maturity = MATURITY_STABLE;
