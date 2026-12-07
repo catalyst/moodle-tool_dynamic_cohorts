@@ -38,7 +38,6 @@ require_once($CFG->dirroot . '/admin/tool/dynamic_cohorts/lib.php');
  * @covers ::tool_dynamic_cohorts_output_fragment_matching_users
  */
 final class lib_test extends \advanced_testcase {
-
     /**
      * Test condition form fragment throws exception for user without manage capability.
      */
