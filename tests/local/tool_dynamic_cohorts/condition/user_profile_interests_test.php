@@ -139,6 +139,16 @@ final class user_profile_interests_test extends \advanced_testcase {
         );
         $this->assertStringContainsString('Horses', $condition->get_config_description());
         $this->assertStringNotContainsString('Dogs', $condition->get_config_description());
+
+        $condition = $this->get_condition([
+            'tags_operator' => condition_base::TEXT_CONTAINS,
+            'tags' => [$tags['Dogs']->id, $tags['Cats']->id],
+        ]);
+        $this->assertEquals(
+            'Users with interests containing the following tags Dogs, Cats',
+            $condition->get_config_description()
+        );
+        $this->assertStringNotContainsString('<span', $condition->get_config_description());
     }
 
     /**

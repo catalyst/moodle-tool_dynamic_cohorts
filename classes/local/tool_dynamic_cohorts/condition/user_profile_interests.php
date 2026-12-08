@@ -116,14 +116,16 @@ class user_profile_interests extends condition_base {
     public function get_config_description(): string {
         $data = $this->get_config_data();
         $tags = $this->get_tags();
-        $badges = [];
+        $tagnames = [];
         foreach ($data['tags'] as $id) {
-            $badges[] = html_writer::tag('span', $tags[$id], ['class' => 'badge badge-secondary']);
+            if (isset($tags[$id])) {
+                $tagnames[] = $tags[$id];
+            }
         }
 
         return (int) $data['tags_operator'] === self::TEXT_CONTAINS
-            ? get_string('condition:user_profile_interests_description', 'tool_dynamic_cohorts', implode(' ', $badges))
-            : get_string('condition:user_profile_interests_description_not', 'tool_dynamic_cohorts', implode(' ', $badges));
+            ? get_string('condition:user_profile_interests_description', 'tool_dynamic_cohorts', implode(', ', $tagnames))
+            : get_string('condition:user_profile_interests_description_not', 'tool_dynamic_cohorts', implode(', ', $tagnames));
     }
 
     /**
