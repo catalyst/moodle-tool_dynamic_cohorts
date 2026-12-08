@@ -51,8 +51,8 @@
         <tbody>
         {{#conditions}}
             <tr>
-                <td>{{#broken}}{{#pix}} i/invalid, core {{/pix}}{{/broken}} {{{name}}}</td>
-                <td>{{{description}}}</td>
+                <td>{{#broken}}{{#pix}} i/invalid, core {{/pix}}{{/broken}} {{name}}</td>
+                <td class="condition-description">{{description}}</td>
                 {{^hidecontrols}}
                     <td>
                         <span class="tool-dynamic-cohorts-condition-edit" data-sortorder="{{sortorder}}">{{# pix }} t/edit, core, {{# str }} edit {{/ str }} {{/ pix }}</span>

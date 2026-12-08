@@ -4,3 +4,7 @@
     cursor: pointer;
     color: #0036ae;
 }
+
+.tool-dynamic-cohorts-conditions .condition-description {
+    white-space: pre-line;
+}

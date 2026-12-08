@@ -216,7 +216,7 @@ final class cohort_membership_test extends \advanced_testcase {
         ]);
         $this->assertSame(
             get_string('condition:cohort_membership_broken_description', 'tool_dynamic_cohorts')
-            . '<br />'
+            . "\n"
             . "Users who are members of {$cohort1->name} OR {$cohort2->name}",
             $condition->get_broken_description()
         );

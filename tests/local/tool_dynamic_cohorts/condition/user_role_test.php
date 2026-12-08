@@ -239,6 +239,20 @@ final class user_role_test extends \advanced_testcase {
             . 'including children (categories and courses)',
             $condition->get_config_description(),
         );
+
+        $categoryspecial = $this->getDataGenerator()->create_category(['name' => 'Arts & Science']);
+        $condition = $this->get_condition([
+            'operator' => user_role::OPERATOR_HAVE_ROLE,
+            'roleid' => $roleid,
+            'contextlevel' => CONTEXT_COURSECAT,
+            'courseid' => $course->id,
+            'categoryid' => $categoryspecial->id,
+            'includechildren' => 0,
+        ]);
+        $this->assertSame(
+            'Users who have role "' . $roles[$roleid]->name . '" in category Arts & Science (id ' . $categoryspecial->id . ') ',
+            $condition->get_config_description(),
+        );
     }
 
     /**
