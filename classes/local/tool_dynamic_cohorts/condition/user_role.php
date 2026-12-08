@@ -216,7 +216,7 @@ class user_role extends condition_base {
 
             case CONTEXT_COURSECAT:
                 $children = !empty($this->get_includechildren_value()) ? get_string('includechildren', 'tool_dynamic_cohorts') : '';
-                $categoryname = core_course_category::get($this->get_categoryid_value())->get_formatted_name();
+                $categoryname = core_course_category::get($this->get_categoryid_value())->get_formatted_name(['escape' => false]);
 
                 return get_string('condition:user_role_description_category', 'tool_dynamic_cohorts', (object) [
                     'role' => $rolename,
