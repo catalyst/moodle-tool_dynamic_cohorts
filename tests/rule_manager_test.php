@@ -27,7 +27,6 @@ use tool_dynamic_cohorts\event\rule_updated;
 use tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\cohort_membership;
 use tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\user_profile;
 
-
 /**
  * Tests for rule manager class.
  *
