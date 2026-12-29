@@ -17,6 +17,7 @@
 namespace tool_dynamic_cohorts;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\user_profile;
 
 /**
@@ -25,9 +26,8 @@ use tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\user_profile;
  * @package     tool_dynamic_cohorts
  * @copyright   2024 Catalyst IT
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- *
- * @covers     \tool_dynamic_cohorts\observer
  */
+#[CoversClass(observer::class)]
 final class observer_test extends advanced_testcase {
     /**
      * Cohort for testing

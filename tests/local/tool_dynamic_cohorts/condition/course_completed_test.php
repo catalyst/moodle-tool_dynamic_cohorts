@@ -16,6 +16,7 @@
 
 namespace tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_dynamic_cohorts\condition_base;
 use tool_dynamic_cohorts\rule;
 
@@ -25,9 +26,8 @@ use tool_dynamic_cohorts\rule;
  * @package     tool_dynamic_cohorts
  * @copyright   2024 Catalyst IT
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- *
- * @covers     \tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\course_completed
  */
+#[CoversClass(course_completed::class)]
 final class course_completed_test extends \advanced_testcase {
     /**
      * Get condition instance for testing.

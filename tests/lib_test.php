@@ -19,6 +19,7 @@ namespace tool_dynamic_cohorts;
 use context_system;
 use dml_missing_record_exception;
 use moodle_url;
+use PHPUnit\Framework\Attributes\CoversFunction;
 use required_capability_exception;
 use tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\user_profile;
 
@@ -33,10 +34,9 @@ require_once($CFG->dirroot . '/admin/tool/dynamic_cohorts/lib.php');
  * @package     tool_dynamic_cohorts
  * @copyright   2024 Catalyst IT
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- *
- * @covers ::tool_dynamic_cohorts_output_fragment_condition_form
- * @covers ::tool_dynamic_cohorts_output_fragment_matching_users
  */
+#[CoversFunction('tool_dynamic_cohorts_output_fragment_condition_form')]
+#[CoversFunction('tool_dynamic_cohorts_output_fragment_matching_users')]
 final class lib_test extends \advanced_testcase {
     /**
      * Test condition form fragment throws exception for user without manage capability.
