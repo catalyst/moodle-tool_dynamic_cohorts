@@ -17,6 +17,7 @@
 namespace tool_dynamic_cohorts;
 
 use core\event\user_created;
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_dynamic_cohorts\event\condition_created;
 use tool_dynamic_cohorts\event\condition_deleted;
 use tool_dynamic_cohorts\event\condition_updated;
@@ -27,8 +28,8 @@ use tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\user_profile;
  * @package     tool_dynamic_cohorts
  * @copyright   2024 Catalyst IT
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_dynamic_cohorts\condition_manager
  */
+#[CoversClass(condition_manager::class)]
 final class condition_manager_test extends \advanced_testcase {
     /**
      * Test all conditions.

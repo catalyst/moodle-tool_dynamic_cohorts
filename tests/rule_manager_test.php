@@ -21,6 +21,7 @@ use core\event\cohort_member_removed;
 use core\event\cohort_member_added;
 use moodle_url;
 use moodle_exception;
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_dynamic_cohorts\event\rule_created;
 use tool_dynamic_cohorts\event\rule_deleted;
 use tool_dynamic_cohorts\event\rule_updated;
@@ -33,9 +34,8 @@ use tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\user_profile;
  * @package     tool_dynamic_cohorts
  * @copyright   2024 Catalyst IT
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- *
- * @covers     \tool_dynamic_cohorts\rule_manager
  */
+#[CoversClass(rule_manager::class)]
 final class rule_manager_test extends \advanced_testcase {
     /**
      * Get condition instance for testing.
@@ -155,14 +155,19 @@ final class rule_manager_test extends \advanced_testcase {
     /**
      * Test processing rules with invalid data.
      *
-     * @dataProvider process_rule_form_with_invalid_data_provider
-     * @param array $formdata Broken form data
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the
+     * provider is iterated directly rather than via #[DataProvider].
      */
-    public function test_process_rule_form_with_invalid_data(array $formdata): void {
-        $this->expectException(moodle_exception::class);
-        $this->expectExceptionMessage('Invalid rule data');
-
-        rule_manager::process_form((object)$formdata);
+    public function test_process_rule_form_with_invalid_data(): void {
+        foreach (self::process_rule_form_with_invalid_data_provider() as $casename => $case) {
+            $formdata = $case[0];
+            try {
+                rule_manager::process_form((object)$formdata);
+                $this->fail('Expected moodle_exception was not thrown for case ' . $casename);
+            } catch (moodle_exception $e) {
+                $this->assertStringContainsString('Invalid rule data', $e->getMessage(), 'Case ' . $casename);
+            }
+        }
     }
 
     /**

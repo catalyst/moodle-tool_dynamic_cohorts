@@ -16,6 +16,7 @@
 
 namespace tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_dynamic_cohorts\condition_base;
 use tool_dynamic_cohorts\rule;
 
@@ -25,9 +26,8 @@ use tool_dynamic_cohorts\rule;
  * @package     tool_dynamic_cohorts
  * @copyright   2024 Catalyst IT
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- *
- * @covers     \tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\cohort_field
  */
+#[CoversClass(cohort_field::class)]
 final class cohort_field_test extends \advanced_testcase {
     /**
      * Get condition instance for testing.
@@ -107,19 +107,21 @@ final class cohort_field_test extends \advanced_testcase {
     /**
      * Test getting config description.
      *
-     * @dataProvider config_description_data_provider
-     * @param int $operator
-     * @param string $expected
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the
+     * provider is iterated directly rather than via #[DataProvider].
      */
-    public function test_config_description(int $operator, string $expected): void {
-        $condition = $this->get_condition([
-            'cohort_field_operator' => cohort_field::OPERATOR_IS_NOT_MEMBER_OF,
-            'cohort_field_field' => 'theme',
-            'theme_operator' => $operator,
-            'theme_value' => '123',
-        ]);
+    public function test_config_description(): void {
+        foreach (self::config_description_data_provider() as $casename => $case) {
+            [$operator, $expected] = $case;
+            $condition = $this->get_condition([
+                'cohort_field_operator' => cohort_field::OPERATOR_IS_NOT_MEMBER_OF,
+                'cohort_field_field' => 'theme',
+                'theme_operator' => $operator,
+                'theme_value' => '123',
+            ]);
 
-        $this->assertSame($expected, $condition->get_config_description());
+            $this->assertSame($expected, $condition->get_config_description(), 'Case ' . $casename);
+        }
     }
 
     /**

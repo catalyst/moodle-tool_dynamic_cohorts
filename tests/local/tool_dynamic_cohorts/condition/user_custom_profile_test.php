@@ -16,6 +16,7 @@
 
 namespace tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_dynamic_cohorts\condition_base;
 
 /**
@@ -24,9 +25,8 @@ use tool_dynamic_cohorts\condition_base;
  * @package     tool_dynamic_cohorts
  * @copyright   2024 Catalyst IT
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- *
- * @covers     \tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\user_custom_profile
  */
+#[CoversClass(user_custom_profile::class)]
 final class user_custom_profile_test extends \advanced_testcase {
     /**
      * Get condition instance for testing.
@@ -163,40 +163,42 @@ final class user_custom_profile_test extends \advanced_testcase {
     /**
      * Test getting config description.
      *
-     * @dataProvider config_description_data_provider
-     * @param int $operator
-     * @param string $expected
-     * @param bool $shouldincludemissing
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the
+     * provider is iterated directly rather than via #[DataProvider].
      */
-    public function test_config_description(int $operator, string $expected, bool $shouldincludemissing): void {
+    public function test_config_description(): void {
         $this->resetAfterTest();
 
         $this->add_user_profile_field('field1', 'text');
 
-        $configdata = [
-            'profilefield' => 'profile_field_field1',
-            'profile_field_field1_operator' => $operator,
-            'profile_field_field1_value' => '123',
-        ];
+        foreach (self::config_description_data_provider() as $casename => $case) {
+            [$operator, $expected, $shouldincludemissing] = $case;
 
-        $instance = $this->get_condition();
-        $instance->set_config_data($configdata);
-        $this->assertSame($expected, $instance->get_config_description());
+            $configdata = [
+                'profilefield' => 'profile_field_field1',
+                'profile_field_field1_operator' => $operator,
+                'profile_field_field1_value' => '123',
+            ];
 
-        // Now test with including missing data.
-        $configdata = [
-            'profilefield' => 'profile_field_field1',
-            'profile_field_field1_operator' => $operator,
-            'profile_field_field1_value' => '123',
-            'include_missing_data' => 1,
-        ];
+            $instance = $this->get_condition();
+            $instance->set_config_data($configdata);
+            $this->assertSame($expected, $instance->get_config_description(), 'Case ' . $casename);
 
-        $instance = $this->get_condition();
-        $instance->set_config_data($configdata);
-        if ($shouldincludemissing) {
-            $expected .= ' (including users with missing data)';
+            // Now test with including missing data.
+            $configdata = [
+                'profilefield' => 'profile_field_field1',
+                'profile_field_field1_operator' => $operator,
+                'profile_field_field1_value' => '123',
+                'include_missing_data' => 1,
+            ];
+
+            $instance = $this->get_condition();
+            $instance->set_config_data($configdata);
+            if ($shouldincludemissing) {
+                $expected .= ' (including users with missing data)';
+            }
+            $this->assertSame($expected, $instance->get_config_description(), 'Case ' . $casename . ' with missing data');
         }
-        $this->assertSame($expected, $instance->get_config_description());
     }
 
     /**

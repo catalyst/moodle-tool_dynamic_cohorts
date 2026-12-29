@@ -19,6 +19,7 @@ namespace tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition;
 use tool_dynamic_cohorts\condition_base;
 use context_system;
 use context_coursecat;
+use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Unit tests for user_role condition class.
@@ -26,9 +27,8 @@ use context_coursecat;
  * @package     tool_dynamic_cohorts
  * @copyright   2024 Catalyst IT
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- *
- * @covers     \tool_dynamic_cohorts\local\tool_dynamic_cohorts\condition\user_role
  */
+#[CoversClass(user_role::class)]
 final class user_role_test extends \advanced_testcase {
     /**
      * Get condition instance for testing.
